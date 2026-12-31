@@ -302,3 +302,15 @@
   listing(true);filter();route();
   document.fonts.ready.then(goLine);
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=d5b47d68f503'
+  js.src = 'guide/evolvion.js?v=d5b47d68f503'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */
