@@ -1,0 +1,127 @@
+\sect{Constructing the sampling sets}\label{sec:sampling}
+
+We give a recursive version of the sparse grid argument
+for fixed dimension. The one-variable formula uses two
+Dirichlet sums. The recursion spends one extra level at
+each step.
+
+\subsect{An exact rule on the circle}
+
+For $M\ge1$ put $L_M=e_M D_M\overline{D_{3M}}/M$.
+This is also the real de la Vall\'ee Poussin kernel
+$2H_{2M}-H_M$ with $H_M=M\vp_M$, as seen by
+counting pairs in the product. Define
+\begin{equation}\label{eq:rule}
+ T_M f(x)=\frac{1}{4M}\sum_{a=0}^{4M-1}
+ f\left(\frac a{4M}\right)L_M\left(x-\frac a{4M}\right).
+\end{equation}
+For $|k|\le M$, each $0\le i<M$ has exactly one
+partner $j=M+i-k$ between $0$ and $3M-1$.
+Thus $\widehat L_M(k)=1$, and the spectrum is contained
+in $|k|<2M$. Discrete orthogonality leaves only $k$
+on input $e_k$, so $T_M e_k=e_k$. The grid averages
+of $|D_M(x-\cdot)|^2$ and $|D_{3M}(x-\cdot)|^2$ are
+$M$ and $3M$. Cauchy--Schwarz gives norm at most
+$\sqrt3$ from maximum data magnitude to supremum
+norm. We use the convenient bound three.
+
+\begin{proposition}[Recursive grids]\label{prop:design}
+For integers $r\ge2$ and $P\ge0$, there is a norming
+set for $\cT_{r^P}$ in dimension $h+1$ with
+\begin{equation}\label{eq:design}
+ \begin{aligned}
+ |W|&\le4[8(P+1)]^h r^{P+h},\\
+ B&\le3[6(P+1)]^h .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The rule \eqref{eq:rule} proves the assertion for $h=0$.
+Split off the first coordinate and use
+$\Delta_0=T_1$, $\Delta_j=T_{r^j}-T_{r^{j-1}}$
+for $1\le j\le P$. Each difference uses at most
+$8r^j$ samples with norm at most six.
+
+Fix the output of the first coordinate. As a function
+of the remaining variables, $\Delta_j f$ belongs to the
+cross of level $r^{P_j}$ with $P_j=P-(j-1)_+$.
+Indeed when $j>0$, all modes with $|k_1|\le r^{j-1}$
+cancel. The product constraint gives the asserted budget
+on the surviving modes.
+
+Take the product of the samples for $\Delta_j$ and
+the inductive set for $P_j$ in the other $h$ variables.
+Take the union over $j$. For each $j$ the cardinality
+is at most
+\[
+ 8r^j\cdot4[8(P+1)]^{h-1}r^{P_j+h-1}.
+\]
+Since $j+P_j\le P+1$, summation gives the first
+bound. The partial reconstructions telescope to
+$T_{r^P}f=f$ in the first variable. Their individual
+losses are at most $6\cdot3[6(P+1)]^{h-1}$, proving
+the second bound.
+\end{proof}
+
+\subsect{Choosing the radix}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:sampling}]
+Set $R=m/N$, $\delta=\kappa/[2(h+\kappa)(h+1)]$,
+$r=\lceil R^\delta\rceil$, $P=1+\lfloor\log_r N\rfloor$.
+For large $N$ we have $r\ge2$,
+$N\le r^P\le rN$, and
+\[
+ P+1\le 2+\frac{\log N}{\delta\log R}
+ \lesssim_{d,\kappa} 1+\frac{\log N}{1+\log R}.
+\]
+The cardinality in \eqref{eq:design} divided by $m$ is
+at most
+\[
+ C_{d,\kappa}(\log N)^h R^{\delta(h+1)-1}
+ \le C_{d,\kappa}(\log N)^{-\kappa/2}.
+\]
+The second bound of \eqref{eq:design} now suffices.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+The sampling lower bound follows from \eqref{eq:lower}.
+For the upper bound take $P=\lceil2h/\eta\rceil$ and
+$r=\lceil N^{1/P}\rceil$. With $P$ fixed the sample
+count is $O_{d,\eta}(N^{1+\eta/2})$, and
+$B\le3(12d/\eta)^h$. Apply \eqref{eq:transfer} with
+$\eta/2$ in place of $\eta$ to get the upper bound for
+$R_d$. The lower estimate follows from
+$\Phi(N,N^{-1-\eta})\asymp_d\eta^{-h}$ once
+$J\le\eta\log N$.
+
+For any proposed uniform bound, choose a fixed $\eta$
+small enough that both lower estimates exceed it for
+all large $N$. Monotonicity then forces the stated
+power conditions. The upper estimates give the
+converses.
+\end{proof}
+
+\lead{What a prescribed loss buys}
+For every sufficiently large fixed $B$ there are
+$c_d,C_d>0$ with the following interpretation. A power
+saving $\eta\ge C_d B^{-1/h}$ suffices in either problem
+for all sufficiently large $N$. A saving
+$\eta<c_d B^{-1/h}$ fails. There is no single largest
+power law for the missing volume if the finite loss can
+be chosen freely.
+
+\lead{Deterministic errors}
+If each queried value has unknown error bounded by
+$\epsilon>0$, the infimal worst-case uniform error of
+deterministic recovery from at most $m$ queries is
+$\epsilon B_d(N,m)$, even with adaptation. Here the
+input has no amplitude constraint and the output may be
+any bounded function. On the zero transcript the two
+inputs $\pm f$ are indistinguishable whenever
+$|f|\le\epsilon$ at the queried points. This proves
+necessity, including the case of noninjective data.
+Conversely for any norming set, evaluation at each $x$
+has norm at most $B$ on the space of sampled vectors
+in the maximum norm. Extend it to the full data space
+by Hahn--Banach and use these extensions pointwise.
+Exact reproduction and the error bound follow.

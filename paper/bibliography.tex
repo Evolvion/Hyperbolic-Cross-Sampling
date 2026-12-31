@@ -1,0 +1,8 @@
+% End the last body paragraph before setting the APS bibliography ragged right.
+\makeatletter
+\immediate\write\@auxout{\string\citation{CrossReferences}}
+\makeatother
+\interlinepenalty=10000
+\raggedright
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}

@@ -1,0 +1,202 @@
+\sect{Propagation in mean square}\label{sec:propagation}
+
+\begin{theorem}[Mean-square propagation]\label{th:energy}
+For every $d\ge1$ there are $\delta_d>0$ and $C_d$
+such that for $f\in\cT_N$ and $|E|=b\le\delta_d$,
+\begin{equation}\label{eq:energy}
+ \|f\|_2^2\le C_d e^{C_d Nb}\int_{E^c}|f|^2 .
+\end{equation}
+\end{theorem}
+
+The exponent contains no factor growing with the
+number of frequency groups. To see why, we track
+the mass removed from each group before summing.
+
+\subsect{Two one-step estimates}
+
+Let $v$ be a trigonometric polynomial of degree at most
+$m\ge1$ on the circle. Write $a=|Y|$ and
+$c=\ess_{Y^c}|v|$. We need two consequences of the
+sharp circle inequality of Tikhonov and
+Yuditskii~\cite{TY}. We give independent proofs so
+that the constants and all inputs are explicit.
+The first estimate is
+\begin{equation}\label{eq:circle}
+ \|v\|_\infty\le e^{16ma}c,\qquad 0\le a\le1/8.
+\end{equation}
+
+For $\eps>0$, multiplying $|v|^2+\eps$ by $e_{2m}$
+gives an algebraic polynomial $P$ of degree $D\le4m$
+on the unit circle, with no boundary zeros. Replace
+each factor $z-\rho$ with $|\rho|<1$ by
+$1-\overline\rho z$. This preserves boundary moduli.
+The resulting polynomial $Q$ is zero-free on the
+closed disk. Every factor $u-wz$ has $|u|>|w|$, so
+for $|z|=1$ and $0<r<1$,
+\[
+ |u-rwz|^2-r|u-wz|^2
+ =(1-r)(|u|^2-r|w|^2)\ge0 .
+\]
+At a boundary maximizer $z_0$ let $T=\log|Q(z_0)|$,
+$B=\log(c^2+\eps)$. We may take $T\ge B$.
+For $a>0$ put $r=1-4a$. The Poisson kernel at $rz_0$
+is at most $(1+r)/(1-r)$, so it assigns mass at most
+$1/2$ to $Y$. Apply the Poisson formula to $\log|Q|$.
+The factor bound and the observed bound yield
+\[
+ T+\tfrac D2\log r\le\log|Q(rz_0)|\le(T+B)/2.
+\]
+Thus $T-B\le-D\log r\le8Da$. Exponentiate, let
+$\eps$ tend to zero and take square roots to obtain
+\eqref{eq:circle}. Continuity covers $a=0$.
+
+For $a\le1/16$ and $t>\int_{Y^c}|v|^2$, additionally
+discard points off $Y$ where $|v|^2>16mt$. Their
+measure is at most $1/(16m)$. Equation~\eqref{eq:circle}
+now gives $\|v\|_\infty^2\le Cmt\,e^{Cma}$.
+Integrate this bound only over $Y$, add the observed
+energy and let $t$ decrease to that energy. Absorbing
+$1+ma$ into the exponential gives
+\begin{equation}\label{eq:circleenergy}
+ \|v\|_2^2\le C e^{Cma}\int_{Y^c}|v|^2 .
+\end{equation}
+This proves the base case of Theorem~\ref{th:energy}.
+
+In dimension $r\ge1$ let $\Pi$ project orthogonally
+onto any subset of the cross of parameter $M\ge1$.
+For $u\in\cT_M$ and $v\in L^2$ we have
+\begin{equation}\label{eq:projection}
+ \begin{aligned}
+ \|u\|_4&\lesssim_r M^{1/4}\|u\|_2,\\
+ \|\Pi(\mathbf1_F v)\|_2^2
+ &\lesssim_r (M|F|)^{1/2}\|v\|_2^2 .
+ \end{aligned}
+\end{equation}
+The second estimate follows from the first by duality
+and H\"older. For the first, also a case of
+Ref.~\cite[Theorem 3.6]{TT}, split $u$ into blocks
+$u_a$ by $a_i=\lfloor\log_2\max(1,|k_i|)\rfloor$.
+We have $|a|_1\le\log_2 M$. Every Fourier coefficient
+of $u_a u_b$ sums over at most
+$C_r2^{\sum_i\min(a_i,b_i)}$ pairs. Cauchy--Schwarz
+on each coefficient and Parseval give
+\[
+ \|u_a u_b\|_2\lesssim_r
+ M^{1/2}2^{-|a-b|_1/4}\|u_a\|_2\|u_b\|_2 .
+\]
+Sum first at each fixed $a-b$ by Cauchy--Schwarz,
+then sum the geometric factor. This bounds
+$\|u^2\|_2=\|u\|_4^2$ as claimed.
+
+\subsect{Grouping by the remaining bandwidth}
+
+\begin{proof}[Proof of Theorem~\ref{th:energy}]
+Assume the result in dimension $d-1$. Write
+$x=(x',y)$, $E_y=\{x':(x',y)\in E\}$, and
+\[
+ \tau(y)=N|E_y|,\qquad m_0=\int\tau=Nb .
+\]
+Take $\delta_d=16^{-(d+1)}$, so
+$16\delta_d=\delta_{d-1}$. Group the $x'$ frequencies of $f$ by
+\[
+ j=\left\lfloor\log_2\frac{N}
+ {\prod_{i<d}\max(1,|k_i|)}\right\rfloor,\quad 0\le j\le L.
+\]
+Let $\Pi_j$ project in $x'$ onto group $j$. For fixed
+$y$ set $f_y=f(\cdot,y)$, $v_y=\mathbf1_{E_y^c} f_y$,
+and
+\[
+ \begin{aligned}
+ d_j&=\|\Pi_j f_y\|_2^2,& e&=\sum_j d_j=\|f_y\|_2^2,\\
+ g_j&=\|\Pi_j v_y\|_2^2,& g&=\|v_y\|_2^2\ge\sum_j g_j .
+ \end{aligned}
+\]
+All are measurable by Fubini, and slice estimates are
+understood almost everywhere. Put $D_j=\int d_j$,
+$G=\int g$. Each group lies in the cross of parameter
+$N/2^j$. Applying \eqref{eq:projection} to the missing
+part gives a constant $P_*>0$ with
+\begin{equation}\label{eq:slice}
+ d_j\le 2g_j+P_*\sqrt{\tau/2^j}\,e .
+\end{equation}
+Each coefficient of group $j$ has degree at most
+$2^{j+1}$ in $y$. Summing \eqref{eq:circleenergy}
+over the coefficients gives, for any $|Y|\le1/16$,
+\begin{equation}\label{eq:row}
+ D_j\le C\exp(C2^j|Y|)\int_{Y^c}d_j .
+\end{equation}
+On the common set $Z=\{\tau\le16m_0\}$ the
+induction hypothesis gives $e\le B g$ with
+$B=C_{d-1}\exp(16C_{d-1}m_0)$.
+We have $|Z^c|\le1/16$, also when $m_0=0$.
+
+\lead{Summing the groups}
+Fix $\sigma>0$ small, and let
+$Y_j=\{\tau>\sigma2^j\}$, $Z_0=Y_0^c$ and
+$Z_l=Y_{l-1}\setminus Y_l$ for $1\le l\le L$.
+Thus $Y_j^c$ is the disjoint union of the $Z_l$
+for $l\le j$. Set
+\[
+ t_j=C2^j|Y_j|,\qquad
+ a_j=C e^{Cm_0/\sigma}\int_Z d_j,\qquad
+ U_{jl}=\int_{Z_l}d_j .
+\]
+Then
+\begin{equation}\label{eq:triangular}
+ D_j\le a_j+C e^{t_j}\sum_{l\le j}U_{jl}.
+\end{equation}
+If $\sigma2^j<16m_0$, use $Y=Z^c$ in \eqref{eq:row}
+and the first term suffices. Otherwise $|Y_j|\le1/16$
+by Markov's inequality, so the second term suffices.
+Pointwise summation of $2^j$ with $\sigma2^j<\tau(y)$
+and integration give
+\[
+ \sum_j t_j\le2Cm_0/\sigma,\qquad
+ A_0:=\sum_j a_j\le C e^{Cm_0/\sigma} B G .
+\]
+
+Write $x_j=\exp(-\sum_{i<j}t_i)$, $E_l=\int_{Z_l} e$,
+and define three weighted sums
+\[
+ S=\sum_j x_{j+1}D_j,\quad
+ T=\sum_{l\le j}x_l U_{jl},\quad
+ X=\sum_l x_l E_l .
+\]
+They satisfy
+\begin{equation}\label{eq:three}
+ S\le A_0+CT,\quad X\le S+T,\quad
+ T\le 2G+\frac{P_*\sqrt\sigma}{1-2^{-1/2}}X .
+\end{equation}
+For the first inequality use
+$x_{j+1}e^{t_j}=x_j\le x_l$ for $l\le j$ in
+\eqref{eq:triangular}. For the second, expand $X$.
+Terms $l\le j$ give $T$. For $l>j$ use $x_l\le x_{j+1}$
+and disjointness. For the third, on $Z_l$ with $l\le j$
+the square root in \eqref{eq:slice} is at most
+$\sqrt\sigma\,2^{(l-j)/2}$. Sum the geometric
+series in $j$, using $\sum_j g_j\le g$.
+
+Choose $\sigma$ so the last coefficient is at most
+$1/[2(C+1)]$. Substitution gives $S\le 2A_0+4CG$.
+Each $x_{j+1}$ is at least $e^{-2Cm_0/\sigma}$. This
+proves \eqref{eq:energy} upon summing the $D_j$.
+\end{proof}
+
+\subsect{Contraction on the missing part}
+
+Write $I_F$ for multiplication by $\mathbf1_F$.
+For $|F|\le b\le\delta_d$ we have
+\begin{equation}\label{eq:resolvent}
+ \|I_F P_0 I_F\|_{2\to2}\le1-c_d e^{-C_d Nb}.
+\end{equation}
+For $u=I_F v$ and $g=P_0u$, the multiplier lies
+in $[0,1]$. Parseval and Cauchy--Schwarz give
+\[
+ \|g\|_2^2\le\operatorname{Re}\langle u,g\rangle
+ \le\|u\|_2\|I_F g\|_2 .
+\]
+Apply \eqref{eq:energy} to $g$ at bandwidth
+$41^d2^{4n}\ls N$. This gives
+$\|I_F g\|_2^2\le(1-c_d e^{-C_dNb})\|g\|_2^2$.
+Combining the two inequalities proves
+\eqref{eq:resolvent}.

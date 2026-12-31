@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the paper for the results and identify the source revision when citing the formal proofs."
+type: software
+title: "Sharp sampling and Remez bounds for hyperbolic-cross polynomials — formal proofs and sources"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+preferred-citation:
+  type: unpublished
+  title: "Sharp sampling and Remez bounds for hyperbolic-cross polynomials"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  notes: "31 December 2026."

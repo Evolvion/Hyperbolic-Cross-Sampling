@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="@@AUTHOR@@">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="@@DESCRIPTION@@">
+  <title>@@TITLE@@ · @@AUTHOR@@</title>
+  <link rel="icon" type="image/svg+xml" href="guide/mark.svg">
+  <link rel="stylesheet" href="guide/main.css">
+  @@STYLES@@
+  <script defer src="guide/@@SCRIPT@@.js"></script>
+</head>
+<body class="@@PAGE@@">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html"><img src="guide/mark.svg" width="38" height="38" alt="">Hyperbolic cross</a>
+    <nav aria-label="Paper guide">
+      <a href="index.html">Interactive guide</a>
+      <a href="letter.html">Article</a>
+      <a href="lean.html">Lean proofs</a>
+    </nav>
+    <a class="tg-pdf" href="@@PDF@@">Paper PDF&nbsp; <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

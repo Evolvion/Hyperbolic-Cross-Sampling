@@ -1,0 +1,55 @@
+\sect{Weighting overlapping peaks}\label{sec:weights}
+
+Suppose that $p_1,\ldots,p_D$ are continuous functions
+on $\TT^d$ taking values in $[0,1]$, with $p_i(0)=1$.
+Assume $D\ge1$ and define
+\[
+ r_i(x)=\sum_{j\ne i}p_i(x)p_j(x),\qquad
+ \alpha\ge\max_i\int r_i(x)\,\dd x .
+\]
+An isolated peak costs nothing in $r_i$. Only simultaneous
+large values of different peaks contribute.
+
+\begin{proposition}[A finite obstruction]\label{prop:weight}
+If $p_i^2\in\cT_N$ for every $i$, then
+\begin{equation}\label{eq:finite}
+ B_d(N,m)\ge\frac{D}{1+m\alpha},\qquad
+ R_d(N,b)\ge\frac D2\quad\text{if }D\alpha\le b .
+\end{equation}
+For each sampling set the first bound is witnessed by
+one translate of a positively weighted sum of all the
+squares.
+\end{proposition}
+\begin{proof}
+For any nonnegative $c_i$, choose $i$ maximizing
+$c_i p_i(x)$. Then
+\begin{equation}\label{eq:max}
+ \sum_j c_jp_j(x)^2\le c_i\big(1+r_i(x)\big).
+\end{equation}
+Indeed, use $p_i^2\le1$ for term $i$, and replace one
+factor $c_jp_j$ by $c_ip_i$ in each remaining term.
+
+Fix $|W|\le m$. The mean over $z$ of
+$\sum_i\sum_{w\in W}r_i(w+z)$ is at most $Dm\alpha$.
+Choose $z$ at or below this mean and set
+\[
+ R_i=\sum_{w\in W}r_i(w+z),\qquad c_i=(1+R_i)^{-1}.
+\]
+The polynomial $P(x)=\sum_i c_i p_i(x+z)^2$ is at
+most one on $W$ by \eqref{eq:max}. At the common centre,
+convexity gives
+\[
+ P(-z)=\sum_i\frac1{1+R_i}
+ \ge \frac{D}{1+D^{-1}\sum_i R_i}
+ \ge \frac{D}{1+m\alpha}.
+\]
+For missing sets, take all weights equal to one. The set
+$E=\{x:\sum_i p_i(x)^2>2\}$ lies in
+$\{\sum_i r_i>1\}$ by \eqref{eq:max}, so $|E|\le D\alpha$.
+The sum attains $D$ at zero and is at most two off $E$.
+\end{proof}
+
+The budget for samples involves $m$ times a single row
+bound. For a common exceptional set one pays for $D$
+rows. This difference is the source of the extra term
+$J$ in \eqref{eq:profile}.

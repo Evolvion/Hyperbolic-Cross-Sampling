@@ -1,0 +1,91 @@
+@@HEADER@@
+<main id="content" class="proof-wrap" tabindex="-1">
+  <section id="scope" class="overview" aria-labelledby="insight">
+    <div>
+      <p class="kicker">Lean @@VERSION@@ <span>@@MODULES@@ modules</span></p>
+      <h1 id="insight">Lean proof explorer</h1>
+      <p>@@RESULTS@@ numbered results · @@COUNT@@ named theorems and lemmas</p>
+    </div>
+    <div class="jumpbox">
+      <label for="jump-proof">Jump to a result in the article</label>
+      <select id="jump-proof">
+        <option value="">All numbered results</option>
+        @@CHOICES@@
+      </select>
+      <div class="proof-links"><a href="letter.html#app-verification">Appendix B</a><a href="lean/COVERAGE.md">Coverage map</a><a href="#replay">Run the checks ↓</a></div>
+    </div>
+  </section>
+  <noscript><style>.viewer,.jumpbox{display:none!important}</style>
+    <h2>Paper and source files</h2><p>Enable JavaScript for full-text search and the source viewer.</p>
+    <ol>@@FALLBACK@@</ol>
+  </noscript>
+  <div class="viewer">
+    <nav id="proof-index" aria-label="Proof index" class="directory">
+      <div class="filter">
+        <label for="find">Find a proof or module</label>
+        <div class="query"><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Name, formula, or Theorem 3" aria-keyshortcuts="/" aria-describedby="search-tips"><kbd>/</kbd></div>
+        <div class="filter-options">
+          <label class="sr" for="area">Topic</label>
+          <select id="area">
+            <option value="">All topics</option>
+            @@GROUPS@@
+          </select>
+          <button type="button" class="text-btn" id="clear">Reset</button>
+        </div>
+        <label for="only" class="check"><input type="checkbox" id="only">Linked to the article</label>
+        <div class="top-rule"><span id="total" role="status"></span><button type="button" id="show-list" aria-expanded="true" aria-controls="matches">Hide list</button></div>
+      </div>
+      <div id="matches" aria-label="Matching results"></div>
+      <small id="search-tips">Search names, statements or proof text. Press / to search and Enter to open the first match.</small>
+    </nav>
+    <section class="browser" id="selected" aria-labelledby="symbol">
+      <div class="symbol-head">
+        <p id="module-title" class="module-title"></p>
+        <div class="focus-label"><h2 id="symbol" tabindex="-1"></h2>
+          <button type="button" id="copy-name" class="plain" title="Copy the full Lean name">Copy name</button></div>
+        <p id="annotation"></p>
+        <div class="proof-links" id="in-article"></div>
+      </div>
+      <div class="source-area">
+        <div class="source-tools">
+          <a id="raw" href="lean/HyperbolicCross.lean">Source ↗</a>
+          <span id="line-label"></span>
+          <div class="tool-pair">
+            <button type="button" id="wrap" aria-pressed="true" class="plain">Wrap lines</button>
+            <button type="button" id="link" class="plain">Copy link</button>
+          </div>
+        </div>
+        <pre id="source" tabindex="0" aria-label="Lean source, scroll for surrounding context"><code id="lines"></code></pre>
+        <div class="source-steps">
+          <button class="plain" id="previous" type="button" aria-label="Previous declaration in this module">← Previous</button>
+          <button class="text-btn" id="centre-source" type="button">Return to line</button>
+          <button class="plain" id="following" type="button" aria-label="Next declaration in this module">Next →</button>
+        </div>
+      </div>
+      <details id="nearby">
+        <summary>Module and dependencies</summary>
+        <h3 id="mod-descr"></h3>
+        <p id="description"></p>
+        <div id="imports"></div>
+        <div id="users"></div>
+      </details>
+      <p id="lookup" class="proof-links"><a href="#proof-index">Back to search ↑</a><a href="index.html">Interactive guide</a></p>
+    </section>
+  </div>
+  <section id="replay" class="replay">
+    <div><p class="kicker">Verification</p><h2>Replay the proofs</h2>
+      <p>The audit builds the project in a fresh directory, checks the axioms of every declaration and replays all project modules using the Lean kernel.</p>
+      <p>The allowed axioms are propositional extensionality, classical choice and quotient soundness. The correspondence between the article and the formal statements is documented in the <a href="lean/COVERAGE.md">coverage map</a>.</p>
+    </div>
+    <div>
+      <p>With the pinned dependencies prepared, run this from the repository root.</p>
+      <pre tabindex="0"><code>python3 -B lean/replay.py -j 2</code></pre>
+      <p>To reproduce the article and guide, use the separate <a href="README.md">build instructions</a>. Reading the source in this browser does not run Lean.</p>
+      <p class="proof-links"><a href="lean/README.md">Lean setup</a><a href="lean/Audit.lean">Axiom audit</a><a href="lean/replay.py">Replay script</a></p>
+    </div>
+  </section>
+</main>
+<footer class="proof-wrap site-footer"><a href="#content">Back to the beginning ↑</a><a href="letter.html">Annotated article</a><a href="index.html">Interactive guide</a><a href="CITATION.bib">Cite the paper</a></footer>
+<div id="toast" role="status" hidden></div>
+<script id="library" type="application/json">@@MAP@@</script>
+</body></html>

@@ -1,0 +1,36 @@
+\sect{Formal verification}\label{app:verification}
+
+The Lean 4 library proves all numbered results for
+the complex span of the characters in $\Q_N$ with Haar
+probability measure. It checks the reduction to real
+scalars, the sampling infimum including infinite loss,
+and the least constant for missing sets. All names
+below are relative to \texttt{HyperbolicCross}.
+
+\lead{Main results}
+In the \texttt{Optimal} namespace,
+Theorem~\ref{th:sampling} follows from \texttt{sampling\_lower}
+and \texttt{sampling\_upper}. The declaration
+\texttt{power\_law} gives the estimates in
+Corollary~\ref{cor:power}. The two parts of
+Theorem~\ref{th:volume} are proved in \texttt{volume\_law}
+and \texttt{transition\_divergence}.
+
+\lead{Further results}
+For each $q$, the proof of
+Theorem~\ref{th:moment} in \texttt{Optimal.moment\_law}
+constructs a polynomial. The estimate \texttt{Norms.moment\_sampling}
+recovers the rate in \eqref{eq:lower}. The recovery
+identity is \texttt{Recovery.minimax\_eq}.
+
+\lead{Reproduction}
+The proof sources are at commit
+\href{https://github.com/Evolvion/Hyperbolic-Cross-Sampling/tree/469d883514fa1d367c4fe3097b48293d1a9c9e9b/lean}{\texttt{469d883514fa}}
+in the \texttt{lean/} directory of the repository
+\href{https://github.com/Evolvion/Hyperbolic-Cross-Sampling}{\texttt{github.com/Evolvion/Hyperbolic-Cross-Sampling}}.
+The file \texttt{COVERAGE.md} maps statements to declarations.
+Install the pinned dependencies and change to \texttt{lean/}.
+Run \texttt{python3 replay.py} for a fresh build, axiom
+audit and kernel replay. The allowed axioms are
+propositional extensionality, classical choice and
+quotient soundness.

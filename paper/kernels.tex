@@ -1,0 +1,102 @@
+\sect{Reproduction at separated scales}\label{sec:kernels}
+
+We now prove the upper bound in Theorem~\ref{th:volume}.
+Write $f=K*f$ and split the integral between the
+observed and missing sets. The observed part costs
+$\|K\|_1$. For the other part we need a pointwise
+bound that does not grow with the number of shapes.
+A zero at the centre of each one-dimensional kernel
+makes both estimates possible.
+
+\begin{lemma}[Two simultaneous bounds]\label{lem:kernel}
+For every integer $s\ge1$ there is a trigonometric
+polynomial $K_s$ with $\widehat K_s=1$ on $\Q_N$ such that
+\begin{equation}\label{eq:kernels}
+ \|K_s\|_1\ls (1+L/s)^h,\qquad
+ \|K_s\|_\infty\ls N2^{ds}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $M=2^a$ define
+\[
+ V_M=\vp_M^4\sum_{|k|\le5M} e_k,\qquad
+ W_M=(1-e_{16M})^2 V_M .
+\]
+The Fourier coefficients of $\vp_M^4$ are nonnegative,
+sum to one and vanish outside $[-4M,4M]$. Thus
+$0\le\widehat V_M\le1$, with value one on $[-M,M]$
+and zero beyond $9M$. The two shifted copies in $W_M$
+do not affect $[-M,M]$. Its support lies in
+$[-41M,41M]$. Both kernels obey
+\begin{equation}\label{eq:window}
+ |V_M|,\ |W_M|\le44 M\vp_M^4 .
+\end{equation}
+Their integral norms are at most 44.
+
+The identity $D_{2M}=(1+e_M)D_M$ gives
+$\vp_M|1-e_M|^2=4(\vp_M-\vp_{2M})$.
+Since $|1-e_{16M}|\le16|1-e_M|$, we have
+\[
+ |W_M|/M\le11264(\vp_M-\vp_{2M}).
+\]
+In particular, at every $x$ and for $M_j=2^{sj}$,
+\begin{equation}\label{eq:annuli}
+ \sum_{j=0}^n |W_{M_j}(x)|/M_j\le11264.
+\end{equation}
+This follows by telescoping, since the dyadic peaks
+decrease pointwise. The constant here and below is
+chosen for convenience.
+
+Set $T_j=W_{M_j}$, $T_{-1}=0$,
+$\Delta_j=T_j-T_{j-1}$ and $n_s=\lfloor L/s\rfloor+d$.
+Use the Smolyak sum
+\begin{equation}\label{eq:combination}
+ K_s(x)=\sum_{|j|_1\le n_s}\prod_{i=1}^d\Delta_{j_i}(x_i),
+ \qquad j\in\NN_0^d .
+\end{equation}
+For $k\in\Q_N$ put
+$r_i=1+\lfloor\log_2\max(1,|k_i|)/s\rfloor$.
+Then $\sum r_i\le n_s$. On mode $k_i$ every
+difference above level $r_i$ vanishes. The remaining
+rectangle telescopes to a product of ones.
+
+For the integral norm, sum over $j_d$ first. At a
+fixed $j'=(j_1,\ldots,j_h)$ this replaces $\Delta_{j_d}$
+by $T_{n_s-|j'|_1}$. Each resulting product has
+integral norm at most $88^d$. There are at most
+$(n_s+1)^h$ products. For the pointwise bound take
+out $\prod_i M_{j_i}\le2^{sn_s}$ in \eqref{eq:combination}
+and extend each remaining sum to $0\le j_i\le n_s$.
+By \eqref{eq:annuli},
+\[
+ |K_s(x)|\le 2^{sn_s}\prod_i
+ \sum_{j=0}^{n_s}|\Delta_j(x_i)|/M_j
+ \le 22528^d N2^{ds}. \qedhere
+\]
+\end{proof}
+
+\lead{Very small missing sets}
+Suppose $\ess_{E^c}|f|\le1$, $|E|\le b$ and write
+$M=\|f\|_\infty$. Splitting $f=K_s*f$ gives
+\begin{equation}\label{eq:absorb}
+ M\le\|K_s\|_1+b\|K_s\|_\infty M .
+\end{equation}
+When $u=\log(1/(Nb))\ge C_d J$ for $C_d$ large,
+take $s=\lfloor u/(2d\log 2)\rfloor$. The last
+coefficient is at most $1/2$, and $M\ls\Phi$ follows.
+The same reasoning works with any observed bound
+$c\ge0$ by multiplying the first term by $c$.
+
+\lead{Two fine operators}
+Fix $n=n_4$ and $P=K_4*$. Define $P_0$ by the same
+construction with $V_{16^j}$ in place of $W_{16^j}$.
+Both operators reproduce $\cT_N$ and both have
+integral kernel norm $O_d(H^h)$. The multiplier of
+$P_0$ lies in $[0,1]$. Indeed the multiplier of
+$V_{16^j}$ increases with $j$ since the next flat
+region covers the preceding support. The increments
+are nonnegative and their full rectangular sum is at
+most one after tensoring. Both spectra lie in
+$\Q_{41^d 2^{4n}}$, with $2^{4n}\le16^d N$.
+We use the sign of the multiplier for $P_0$ and the
+pointwise kernel bound for $P$.

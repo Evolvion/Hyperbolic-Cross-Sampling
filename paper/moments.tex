@@ -1,0 +1,81 @@
+\sect{A second obstruction from moments}\label{app:moments}
+
+The moment order now sets the spacing between shapes.
+This gives the rate in \eqref{eq:lower} with a polynomial
+chosen before we see the samples, up to translation.
+For fixed $q$ compare Ref.~\cite[Theorem 3.5]{TT}.
+
+\begin{theorem}[Uniform moment estimate]\label{th:moment}
+For each real $q\ge1$,
+\begin{equation}\label{eq:moment}
+ \sup_{0\ne f\in\cT_N}\frac{\|f\|_\infty}{\|f\|_q}
+ \asymp_d N^{1/q}(1+\log N/q)^{h(1-1/q)} .
+\end{equation}
+The constants are independent of $q$ and $N$.
+\end{theorem}
+\begin{proof}
+Use $s=\lceil q\rceil$ in Lemma~\ref{lem:kernel}.
+H\"older and
+$\|K_s\|_{q'}\le\|K_s\|_1^{1-1/q}\|K_s\|_\infty^{1/q}$
+give the upper bound since $2^{ds/q}\le 2^{2d}$.
+
+Take the shapes of Lemma~\ref{lem:shapes} with
+$\ell=L$ and $t=\lceil q\rceil$. For the moment
+let $K$ be any integer with $K\ge0$ and $2thK\le L$. Set
+\begin{equation}\label{eq:layer}
+ F=\sum_{u\in\{0,\ldots,K\}^h}G_{a(u)},\quad
+ \|F\|_\infty=F(0)=D=(K+1)^h .
+\end{equation}
+No squaring is needed, so $2^L\le N$ suffices for
+membership in $\cT_N$. We have $\int F=D2^{-L}$.
+Figure~\ref{fig:peaks} illustrates the overlap for $d=2$.
+
+Expand $F^{t+1}$ and fix the first index $u$. Of the
+other indices $v_1,\ldots,v_t$, keep one farthest
+from $u$ in the $\ell^1$ distance. All omitted factors
+are at most one. The two-peak bound of
+Lemma~\ref{lem:shapes} gives
+\[
+ \begin{aligned}
+ \int G_{a(u)}\prod_{j=1}^t G_{a(v_j)}
+ &\le 2^{-L-t\max_j |v_j-u|_1}\\
+ &\le 2^{-L}\prod_{j=1}^t2^{-|v_j-u|_1}.
+ \end{aligned}
+\]
+\begin{placedfigure}
+\centering
+\includegraphics[width=.90\columnwidth]{peaks-levels.pdf}
+\caption{\label{fig:peaks}The unsquared sum \eqref{eq:layer} for
+$d=2$, $N=2^{28}$, $t=1$ and $K=14$. Each cell shows
+$F$ at $x_i=(3/4)2^{-b_i}$. A step right or up halves
+one distance to the centre. The dashed line marks
+$b_1+b_2=28$. The highest values occur where many
+different shapes contribute at the same point.}
+\end{placedfigure}
+
+The second line uses $\sum_j|v_j-u|_1\le
+t\max_j|v_j-u|_1$. We can now sum each $v_j$
+independently at a cost of at most $3^h$. Thus
+\[
+ \int F^{t+1}\le D2^{-L}3^{ht},\qquad
+ \int F^q\le 2D2^{-L}3^{ht},
+\]
+using $F^q\le F+F^{t+1}$. Choose
+$K=\lfloor L/(2td)\rfloor$. Then $t\le2q$ and
+$K+1\gtrsim_d1+\log N/q$. Taking the $q$th root
+and dividing the maximum by this bound yields
+\[
+ \frac{\|F\|_\infty}{\|F\|_q}
+ \gtrsim_d N^{1/q}D^{1-1/q},
+\]
+as required, including the case $K=0$.
+\end{proof}
+
+\lead{Recovering the sampling lower bound}
+For any $f$, some translate satisfies
+$\sum_{w\in W}|f(w+z)|^q\le m\|f\|_q^q$ by averaging.
+Apply \eqref{eq:norming} and choose $q=1+\log(m/N)$.
+Then $(N/m)^{1/q}\ge e^{-1}$ and
+$(1+\log N/q)^{h/q}$ is bounded in terms of $d$
+by \eqref{eq:dimension} whenever the data are injective.
+This recovers \eqref{eq:lower} up to a factor depending on $d$.

@@ -1,0 +1,86 @@
+\sect{Relation to earlier bounds}\label{sec:context}
+
+\subsect{From samples to missing sets}
+
+Translation invariance of $\cT_N$ gives the transfer
+bound of Refs.~\cite[Theorem 2.1]{TT}
+and~\cite[Theorem 6.3]{KKT},
+\begin{equation}\label{eq:transfer}
+ R_d(N,b)\le B_d(N,m)\qquad (mb<1).
+\end{equation}
+Enlarge $E$ by the null set where the essential bound
+fails. For uniform $z$, the probability that $W+z$ meets
+this set is at most $mb$. For a translate avoiding it,
+apply \eqref{eq:norming} to $f(\cdot+z)$.
+
+Thus sampling at exponent $1+\eta/2$ gives the upper
+Remez bound in \eqref{eq:power}. Conversely, for injective
+sampling maps the lower bound by $\Phi$ at $b=1/(2m)$
+recovers the rate in \eqref{eq:lower}. Indeed,
+\begin{equation}\label{eq:dimension}
+ \dim\cT_N=|\Q_N|\asymp_d NH^h .
+\end{equation}
+For the lower count take $K=\lfloor L/(2d)\rfloor$.
+Choose $a_i\in\{0,2,\ldots,2K\}$ for $i\le h$ and
+$a_d=L-\sum_{i\le h}a_i$. The positive boxes
+$2^{a_i-1}<k_i\le2^{a_i}$ are disjoint and lie in
+$\Q_N$. There are $(K+1)^h\asymp_d H^h$ boxes,
+each with at least $2^{L-d}$ points. For the upper
+count fix $a_i=\lfloor\log_2\max(1,|k_i|)\rfloor$
+for $i\le h$. With $r=\sum_{i\le h}a_i$, there are
+$O_d(2^r)$ choices of these frequencies and
+$O(N2^{-r})$ choices of $k_d$. Sum over the at
+most $H^h$ possible tuples of levels.
+Thus injectivity forces $J\ls 1+\log(m/N)$, as required.
+The direct sampling proof below avoids this count and
+constructs a polynomial for the given points.
+
+\subsect{Dependence on the loss}
+
+Dai and Prymak~\cite[Theorem 1.1]{DP} construct norming
+sets of size at most $[C(1+1/\eta)]^h N^{1+\eta}$ with
+loss at most $[C'(1+1/\eta)]^h$. This gives the full
+upper range in Theorem~\ref{th:sampling}. Indeed, take
+$R=m/N$, $0<a<\kappa/(h+\kappa)$ and
+$\eta=\min\{1/2,a\log R/\log N\}$. The sample count
+divided by $m$ is $O_{d,a}((\log N)^h R^{a-1})=o(1)$.
+Our contribution is the matching lower bound \eqref{eq:lower}.
+Section~\ref{sec:sampling} gives a recursive proof of the upper bound.
+
+On the dyadic step cross at level $n$,
+Ref.~\cite[Corollary 6.1]{KKT} rules out $O(2^n n^A)$
+points for any fixed $A$ when the loss is
+$O(n^{h(1-\delta)})$ with $\delta>0$. In dimension two,
+Ref.~\cite[Theorem 6.1]{KKT} records the Kashin--Temlyakov
+bound $m\ge c2^n n\exp(c' B^{-2}n^{1-2\alpha})$ for
+loss $Bn^\alpha$, $0\le\alpha<1/2$. Each cross contains
+the other after a bounded shift of level depending on $d$. For fixed $B$, \eqref{eq:lower} implies
+$m\ge e^{-1}N^{1+c_d B^{-1/h}}$. The improvement in
+dimension two concerns the power of $N$. The
+logarithmic prefactors differ.
+
+For missing sets, Temlyakov and Tikhonov~\cite{TT}
+prove sufficiency of $c_d/(NH^h)$ at loss $O_d(H^h)$
+(Theorem 3.1 in the arXiv version). Proposition 3.1 there treats
+the obstruction for missing sets. Proposition 3.2 gives
+its sampling consequence. Theorem 3.4 treats a
+two-dimensional frequency layer. For the full cross
+\eqref{eq:global} gives loss of order $(H/J)^h$ even
+at mass $c_d J/N$.
+
+\subsect{What the proofs use}
+
+Adding frequency blocks with a common large value is a
+familiar device. K\"a{\ss}emodel, Pozharska and
+Ullrich~\cite{KPU} use it to put a polynomial in the joint
+kernel of prescribed linear measurements on a mixed
+H\"older--Zygmund class. Here the sampling map can be
+injective. Our construction limits all the sampled values
+by assigning a weight to each shape.
+
+The proof of Corollary~\ref{cor:power} in
+Sections~\ref{sec:weights}--\ref{sec:sampling} is independent of
+the upper bound in \eqref{eq:global} proved in
+Sections~\ref{sec:kernels}--\ref{sec:volume}.
+Appendix~\ref{app:moments} gives a second sampling
+obstruction via moments.

@@ -1,0 +1,120 @@
+\sect{Local moments with Fej\'er weights}\label{sec:local}
+
+The peaks used for the lower bound also give local
+averages for the upper bound. In the rest of the proof
+$|a|_1\le n=\lfloor L/4\rfloor+d$. Write
+\[
+ m_a=16^{|a|_1},\quad p_a=G_{4a},\quad
+ \dd\mu_{a,z}(x)=m_a p_a(z-x)\,\dd x .
+\]
+Each $\mu_{a,z}$ is a probability measure. We take
+$p=64d$ so that summing $O_d(H^d)$ terms in
+\eqref{eq:split} costs only $H^{d/p}=H^{1/64}$
+after taking a $p$th root. Set
+\[
+ U(v)=\sup_{a,z}\left(\int |v|^p\,\dd\mu_{a,z}\right)^{1/p}.
+\]
+We include the coarser shapes $|a|_1<n$. This allows
+one coordinate to be summed without changing the
+family of weights.
+
+\begin{lemma}[One high coordinate]\label{lem:band}
+Fix $i,a,z$. Let $g_j$, $0\le j<n$, be trigonometric
+polynomials bounded in modulus by $B$. Suppose they
+vanish for $j<a_i$ and have frequencies in
+$16^j<|k_i|\le41\cdot16^{j+1}$ otherwise.
+For every even integer $q\ge2$,
+\[
+ \left\|\sum_{j<n}g_j\right\|_{L^q(\mu_{a,z})}
+ \lesssim_q\sqrt n\,B .
+\]
+\end{lemma}
+\begin{proof}
+Put $r=q/2+1$ and $S_j=\sum_{v<j}g_v$. Write
+$c=(j-r)_+$, $S=S_c$. For even $2\le l\le q$,
+\[
+ \int\operatorname{Re}(g_j\overline S)|S|^{l-2}
+ \,\dd\mu_{a,z}=0.
+\]
+If $c\le a_i$ then $S=0$. Otherwise the $l-1$ factors
+from $S$ and its conjugate, together with the weight,
+have combined bandwidth in axis $i$ at most
+$[41(l-1)+1]16^c\le16^j$. No frequency of $g_j$
+can be cancelled.
+
+Put $R=(r+1)B$. Both $S_j-S$ and $S_{j+1}-S$
+are bounded by $R$. In the difference
+$|S_{j+1}|^l-|S_j|^l$ expand both powers about $S$.
+The linear term integrates to zero by the preceding
+identity. The remaining terms have at least two
+increments, so their sum in modulus is at most
+$C_l R^2(|S|^{l-2}+R^{l-2})$. Induction from
+moment zero now gives
+$\int |S_j|^l\,\dd\mu_{a,z}\le C_{l,q}j^{l/2}B^l$.
+Indeed the $j$th increase is bounded by a constant
+times $(j+1)^{l/2-1}B^l$. Sum these bounds and take
+the $q$th root.
+\end{proof}
+
+\begin{lemma}[Local gain]\label{lem:local}
+For $Q=P$ or $P_0$ and $\|g\|_\infty\le1$,
+\begin{equation}\label{eq:local}
+ U(Qg)\ls H^{h-1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $a,z$. The terms with $j_i\le a_i$ in every
+coordinate form a full box, since $|a|_1\le n$.
+Their sum telescopes to a product of windows, whose
+integral norm is bounded in terms of $d$.
+
+Group all other terms by the first coordinate $i$
+with $j_i>a_i$, then by $j_i=u+1$. Choose any
+other coordinate. At fixed values of the remaining
+$d-2$ indices its levels run from zero to the smaller
+of the remaining budget and its cap, if present.
+Sum this coordinate first. As in Lemma~\ref{lem:kernel},
+each resulting product has bounded integral norm.
+There are at most $(n+1)^{d-2}$ products for fixed
+$i,u$. After convolution the group is therefore bounded
+by $C_d H^{d-2}$. Its $i$th frequencies obey the
+conditions of Lemma~\ref{lem:band} with index $u$.
+Applying that lemma and adding over $i$ gives
+\eqref{eq:local} since $n\ls H$.
+\end{proof}
+
+\subsect{From local to uniform bounds}
+
+Suppose $\ess_{E^c}|f|\le1$ and $|E|\le b$. Set
+$A=1+16^d Nb$ and $M=\|f\|_\infty$. We claim that
+for every $s\ge1$,
+\begin{equation}\label{eq:split}
+ M\ls (1+L/s)^h+A\,2^{ds}H^{h/(32d)}U(f).
+\end{equation}
+For $|j|_1\le n_s$, put $v_i=(j_i-1)_+$.
+The $j$th product in \eqref{eq:combination} is bounded
+in modulus by
+\begin{equation}\label{eq:tensor}
+ 88^d\,2^{s|j|_1}G_{sv}^4 .
+\end{equation}
+Indeed, use \eqref{eq:window} and the decrease of
+the dyadic peaks. Start with $a_i=\lfloor sv_i/4\rfloor$.
+If necessary reduce some entries until $|a|_1=n$.
+Then $G_{sv}^4\le p_a$ and
+$s|j|_1-4|a|_1\le ds+4d$. Before reduction this is
+rounding and the cost of the previous level. In the
+case of reduction use $s|j|_1\le L+ds$ and $4n\ge L$.
+
+Fix $x$ and write $w(y)=|K_s(x-y)|$. There are at most
+$(n_s+1)^d\ls H^d$ terms, so \eqref{eq:tensor} gives
+\[
+ \int w|f|^p\ls 2^{ds}H^d U(f)^p
+ \le 2^{ds}\big[H^{h/(32d)}U(f)\big]^p ,
+\]
+where $d\le2h$. Also $\int_E w\ls Nb2^{ds}$ by
+\eqref{eq:kernels}. For $t>H^{h/(32d)}U(f)$ integrate
+$t^{p-1}|f|\le t^p+|f|^p$ against $w$ on $E$.
+Division by $t^{p-1}$ gives $\int_E w|f|\ls A2^{ds}t$.
+Let $t$ decrease to the indicated bound and use the
+integral norm of $K_s$ on $E^c$. This proves
+\eqref{eq:split}.

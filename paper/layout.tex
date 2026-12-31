@@ -1,0 +1,62 @@
+\usepackage{amsthm,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{154E61}
+\definecolor{slate}{HTML}{475F6E}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={\fulltitle},pdfsubject={\subjectline}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\urlstyle{same}
+\DeclareFontFamily{OT1}{cmss}{}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<->cmss10}{}
+\DeclareFontFamily{TU}{upmono}{}
+\DeclareFontShape{TU}{upmono}{m}{n}{<->"[lmmono10-regular]:"}{}
+\renewcommand{\ttdefault}{upmono}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-10>cmbx10<10-12>cmbx10<12->cmbx12}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\subsect}[1]{\subsection{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\vp}{\varphi}
+\newcommand{\ls}{\lesssim_d}
+\newcommand{\ess}{\operatorname{ess\,sup}}
+\newcommand{\paperdate}{31 December 2026}
+\setlength{\arraycolsep}{4pt}
+
+% REVTeX assigns equations to each appendix. Give theorem environments
+% the same convention and unique PDF destinations when their counter resets.
+\makeatletter
+\newenvironment{placedfigure}
+  {\par\medskip\noindent\begin{minipage}{\columnwidth}\def\@captype{figure}}
+  {\end{minipage}\par\medskip}
+\g@addto@macro\normalsize{%
+  \abovedisplayskip=8pt plus 2pt minus 3pt
+  \belowdisplayskip=8pt plus 2pt minus 3pt
+  \belowdisplayshortskip=5pt plus 2pt minus 2pt}
+\let\crossappendix\appendix
+\renewcommand{\appendix}{%
+  \crossappendix
+  \@addtoreset{theorem}{section}%
+  \renewcommand{\thetheorem}{\Alph{section}\arabic{theorem}}%
+  \def\theHtheorem{app.\Alph{section}.\arabic{theorem}}}
+\makeatother

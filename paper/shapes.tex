@@ -1,0 +1,93 @@
+\sect{Many shapes at one resolution}\label{sec:shapes}
+
+Write $e_k(t)=\exp(2\pi\ii kt)$ and $D_n=\sum_{k=0}^{n-1}e_k$.
+The normalized Fej\'er peak $\vp_n=|D_n/n|^2$ has integral
+$1/n$, degree $n-1$ and maximum one at zero. With
+$|t|_{\TT}$ the distance to the nearest integer,
+\begin{equation}\label{eq:fejer}
+ \vp_n(t)\le\min\{1,(2n|t|_{\TT})^{-2}\}
+\end{equation}
+by the geometric sum and $|\sin\pi t|\ge2|t|_{\TT}$.
+For $a\in\NN_0^d$ put $G_a(x)=\prod_i\vp_{2^{a_i}}(x_i)$.
+
+\begin{lemma}[Separated shapes]\label{lem:shapes}
+Take integers $\ell,K\ge0$, $t\ge1$ with
+$2thK\le\ell$ and $2^{\ell+d}\le N$. In
+Proposition~\ref{prop:weight} one can take
+\begin{equation}\label{eq:grid}
+ D=(K+1)^h,\qquad \alpha=2^{-\ell}5^h2^{-t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $u\in\{0,\ldots,K\}^h$ set
+\[
+ a(u)=(2tu_1,\ldots,2tu_h,\ell-2t|u|_1),
+ \qquad p_u=G_{a(u)} .
+\]
+Each index is nonnegative and sums to $\ell$. Squaring
+at most doubles each coordinate bandwidth, so
+$p_u^2\in\cT_N$. For any two shapes,
+\[
+ \int G_a G_{a'}\le 2^{-\sum_i\max(a_i,a'_i)} .
+\]
+In each coordinate simply drop the factor with the
+smaller index before integrating. For shapes of equal
+sum the exponent on the right, before negation, is
+$\ell+|a-a'|_1/2$, at least $\ell+t|u-v|_1$ here.
+Put $r=2^{-t}$. The row sum, divided by $2^{-\ell}$,
+is at most
+\[
+ \sum_{v\in\ZZ^h\setminus\{0\}} r^{|v|_1}
+ =\left(1+\frac{2r}{1-r}\right)^h-1
+ \le (1+4r)^h-1\le 5^h r .
+\]
+This proves \eqref{eq:grid}.
+\end{proof}
+
+There are $h$ free scale indices because the last one
+spends the remaining frequency budget. This is where the
+exponent $d-1$ enters the lower bounds.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:sampling}]
+For $N\ge2^{2d}$ use
+\[
+ \ell=L-d,\quad t=4h+3+\lfloor\log_2(m/N)\rfloor,\quad
+ K=\left\lfloor\frac{\ell}{2th}\right\rfloor .
+\]
+Then $m\alpha\le1$ since $N<2^{\ell+h+2}$ and
+$5^h\le 2^{3h}$. Also $\log N\le3\ell$ and
+$t\le(4h+3)(1+\log(m/N))$. Hence
+\[
+ 1+\frac{\log N}{1+\log(m/N)}\le43h^2(K+1).
+\]
+Now \eqref{eq:finite} gives $B_d(N,m)\ge D/2$.
+For $N<2^{2d}$ use $1+\log N\le43h^2$ and $B_d\ge1$.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{th:volume}]
+First suppose $N\ge2^{2d}$ and put $u=\log_+(1/(Nb))$.
+Keep $\ell,K$ as above with the new spacing
+\[
+ t=\lceil 3h(J+u)/2\rceil+h+2 .
+\]
+Since $t\ge5$ and $L\ge2d$, we have $5(K+1)\le L+2$.
+As $\log 2\ge2/3$, it follows that
+\[
+ ND\alpha\le 2^{h+2-t}(L+2)^h\le e^{-u}\le Nb .
+\]
+Moreover $K+1\gtrsim_d 1+L/(J+u)$, hence
+\eqref{eq:finite} gives the lower bound by $\Phi$. Again
+$R_d\ge1$ covers bounded $N$.
+
+For the other term delete the strip $|x_1|_{\TT}<b/2$.
+Take $n=\lceil 2/b\rceil$ and $k=\lfloor N/(n-1)\rfloor$.
+The polynomial $\vp_n(x_1)^k$ belongs to $\cT_N$ and
+is at most $4^{-k}$ off the strip by \eqref{eq:fejer}.
+Thus $R_d\ge 4^{Nb/2-1}$. For $b\le3/4$ use
+$\beta(b)\le4b$. For $b\ge3/4$ use instead
+$\vp_2(x_1)^N=\cos^{2N}(\pi x_1)$, bounded off the
+strip by $[2(1-b)]^{2N}\le(1-b)^N$.
+Both test polynomials equal one at zero. Taking the
+larger obstruction proves the lower half of
+\eqref{eq:global}.
+\end{proof}

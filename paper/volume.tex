@@ -1,0 +1,206 @@
+\sect{The missing-volume bound}\label{sec:volume}
+
+A small exceptional set may contain most of the mass
+of some local average. We remove such portions one
+at a time. Each step is paid for by the mass removed
+at that step.
+
+\subsect{Removing dense portions}
+
+Keep $p=64d$, $A=1+16^dNb$, and fix $0<\lambda\le1$.
+
+\begin{lemma}[Removal]\label{lem:packing}
+Every measurable $E$ with $|E|\le b$ splits into
+disjoint measurable sets $F,S$ such that
+\begin{equation}\label{eq:packing}
+ \begin{aligned}
+ m_a\int_S p_a(z-y)^4\,\dd y&\le\lambda ,\\
+ \|I_F v\|_2^2&\le
+ \frac{2b}{\lambda}
+ \left(\frac{2A}{\lambda}\right)^{1/4} U(v)^2
+ \end{aligned}
+\end{equation}
+for every $a,z$ with $|a|_1\le n$ and every continuous $v$.
+\end{lemma}
+\begin{proof}
+Initially $S=E$. If the first inequality fails at $a,z$,
+remove from $S$ the portion $D$ where
+$p_a(z-y)\ge\tau=(\lambda/(2A))^{1/4}$. The rest
+contributes at most $m_a b\tau^4\le\lambda/2$, since
+$m_a\le16^n\le16^d N$. Thus
+$|D|\ge\lambda/(2m_a)\ge\lambda/(2\cdot16^n)$.
+The process terminates in finitely many steps.
+
+On each removed portion, H\"older for the probability
+measure $\mu_{a,z}$ gives
+\[
+ \int_D |v|^2\le\frac{U(v)^2}{\tau m_a}
+ \le\frac{2|D|}{\tau\lambda}U(v)^2.
+\]
+Sum over the disjoint portions to obtain the estimate
+on their union $F$.
+\end{proof}
+
+\begin{lemma}[Sparse part]\label{lem:sparse}
+For $Q=P$ or $P_0$ and $M=\|f\|_\infty$,
+\begin{equation}\label{eq:sparse}
+ U(QI_S f)\ls\lambda^{1-1/(2p)} A^{1/(2p)} M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $|j|_1\le n$ put $c_i=(j_i-1)_+$ and
+\[
+ v_j(x)=m_c\int_S p_c(x-y)^4\,\dd y .
+\]
+Then $v_j\le\lambda$. By \eqref{eq:tensor} at $s=4$,
+the $j$th convolution term is bounded in modulus by
+$C_d M v_j$, since $m_j/m_c\le16^d$.
+
+For any $a,z$ use the larger of $a_i,c_i$ in each
+coordinate and drop the other peak. As each factor
+is at most one, the same comparison holds for shifted
+peaks and fourth powers. Fubini gives
+\begin{equation}\label{eq:overlap}
+ \int v_j\,\dd\mu_{a,z}
+ \le b\,16^{\sum_i\min(a_i,c_i)}
+ \le A\,2^{-|a-j|_1}.
+\end{equation}
+Indeed, $2\sum_i\min(a_i,c_i)\le
+|a|_1+|j|_1-|a-j|_1\le2n-|a-j|_1$.
+Use $v_j\le\lambda$ for $p-1$ factors, then the
+geometric mean of the two bounds on the last average.
+This yields
+\[
+ \|v_j\|_{L^p(\mu_{a,z})}\le
+ \lambda^{1-1/(2p)}A^{1/(2p)}2^{-|a-j|_1/(2p)} .
+\]
+The geometric factor is summable uniformly in $a,n$.
+The triangle inequality proves \eqref{eq:sparse}.
+\end{proof}
+
+\subsect{Using the same estimate twice}
+
+Take $b\le\delta_d$ and $g=I_{E^c}f$ with
+$\|g\|_\infty\le1$. For either operator $Q$,
+\eqref{eq:local} and \eqref{eq:sparse} give
+\[
+ U\big(Q(g+I_Sf)\big)\ls
+ H^{h-1/2}+\lambda^{1-1/(2p)}A^{1/(2p)}M=:Y .
+\]
+First write
+$I_F f=I_F P_0(g+I_S f)+I_F P_0 I_F f$.
+Use \eqref{eq:resolvent} to move the last contribution
+to the left, then apply Lemma~\ref{lem:packing} to
+$P_0(g+I_Sf)$. This gives
+\begin{equation}\label{eq:dense}
+ \|I_Ff\|_2\ls
+ e^{C_d Nb}\sqrt b\, A^{1/8}\lambda^{-5/8}Y .
+\end{equation}
+Now write $f=P(g+I_Sf)+P I_F f$. By
+\eqref{eq:kernels} and Cauchy--Schwarz,
+$\|P I_F f\|_\infty\ls N\sqrt b\,\|I_F f\|_2$.
+Use \eqref{eq:dense} and absorb powers of $A$ into an
+exponential. Since $1-1/(2p)-5/8\ge1/4$, we obtain
+\begin{equation}\label{eq:master}
+ U(f)\le C e^{CA}
+ \big(\lambda^{-5/8} H^{h-1/2}+\lambda^{1/4} M\big).
+\end{equation}
+Smaller $\lambda$ reduces the coefficient of $M$ but
+increases the first term. We choose $\lambda$ so that
+both terms save a power of $H$ before multiplication
+by the exponential.
+
+\subsect{Completing the proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:volume}]
+Take $\lambda=H^{-1/2}$ and
+\[
+ s=\max\{1,\lfloor(\log_2 H)/(64d)\rfloor\}.
+\]
+Fix a common $C\ge1$ in \eqref{eq:split} and
+\eqref{eq:master}. For $Nb\le cJ$ with $c$ small
+enough, $A\le 1+J/[32(C+1)]$ and $b\le\delta_d$.
+Hence $e^{CA}\ls H^{1/32}$, and
+\eqref{eq:master} gives
+\[
+ U(f)\ls H^{-3/32}(H^h+M).
+\]
+Indeed $\lambda^{-5/8}H^{-1/2}=H^{-3/16}$ and
+$\lambda^{1/4}=H^{-1/8}$. Further,
+$A\ls H^{1/64}$, $2^{ds}\ls H^{1/64}$ and
+$H^{h/(32d)}\le H^{1/32}$. Thus \eqref{eq:split} yields
+\begin{equation}\label{eq:closing}
+ M\ls (H/J)^h + H^{-1/32}(H^h+M).
+\end{equation}
+For large $H$ absorb the term in $M$ and use
+$J^h H^{-1/32}=o(1)$. This gives $M\ls\Phi$ when
+$\log_+(1/(Nb))\le C_d J$. For smaller missing
+volumes use \eqref{eq:absorb}.
+
+For $b\le\delta_d$ a cruder estimate covers bounded
+$H$ and $Nb>cJ$. Use \eqref{eq:resolvent} directly
+with $F=E$. Lemma~\ref{lem:kernel} and its proof give
+$\|P_0g\|_\infty\ls H^h$. Thus
+$\|I_E f\|_2\ls e^{C_d Nb}\sqrt b\,H^h$.
+From $f=P f$ and \eqref{eq:kernels},
+\[
+ M\ls H^h+N\sqrt b\,\|I_E f\|_2
+ \ls H^h e^{C'_d Nb}.
+\]
+For $Nb>cJ$, use $H^h\le e^{h Nb/c}$ and
+$\beta(b)\ge b$.
+
+Finally suppose $b>\delta_d$ and put $\alpha=1-b$.
+We use the second circle estimate. If $|v|\le c$
+almost everywhere on a set of measure $q>0$ and
+$\deg v\le m$, then
+\begin{equation}\label{eq:interpolation}
+ \|v\|_\infty\le(2/q)^{2m}c.
+\end{equation}
+Indeed, put $r=2m+1$ and choose $r$ points in the closed
+set $\{|v|\le c\}$ at cumulative measures $qj/r$,
+$1\le j\le r$, starting at zero on the circle. This is
+possible by continuity of cumulative measure, taking
+the first point where each value is reached. For any
+two nodes with index difference $ru>0$ the difference
+$t$ of their parameters satisfies $qu\le t\le qu+1-q$.
+The lower bound counts mass between the nodes, the
+upper bound counts mass on the other arc. By concavity,
+$\sin(\pi t)\ge q\sin(\pi u)$. Each chord is at least
+$q$ times the corresponding chord of a regular $r$-gon.
+
+For the regular polygon the product of the $r-1$
+chords from each node is $r$, by differentiating
+$z^r-1$. Interpolate the algebraic polynomial $e_m v$
+at our nodes. Each Lagrange basis polynomial has
+modulus at most $2^{r-1}/(rq^{r-1})$ on the circle.
+Summation proves \eqref{eq:interpolation}.
+
+Take $q=\alpha/(d+1)$. For a set of mass $a$, the
+base points with last-coordinate slices of mass at
+least $q$ have measure at least $a-q$ by Fubini.
+Off a null subset of those base points we have the
+enlarged bound for every last coordinate. Repeat in
+the remaining coordinates. Before the last step at
+least $q$ of the circle is available. The final loss is
+at most
+\[
+ [4(d+1)/\alpha]^{2Nd}
+ \le \exp(C_d N\beta(b)),
+\]
+using a factor four for convenience. This argument also
+covers zero observed norm for any $b<1$. Together the
+three ranges prove the upper bound. The lower
+exponential in \eqref{eq:global} implies the stated
+divergence, since $\beta(b)\ge b$ and $\log H\le J$.
+\end{proof}
+
+\lead{Limits of the estimates}
+The powers in \eqref{eq:closing} establish asymptotic
+rates. They give very large thresholds and provide little
+numerical guidance at moderate bandwidth. At a fixed
+multiple of $\dim\cT_N$ the direct lower bound and the
+available grid bound can still differ by a factor of order
+$J^h$. Determining the sampling loss there and finding
+the sharp coefficient in the missing-volume transition
+are separate questions.

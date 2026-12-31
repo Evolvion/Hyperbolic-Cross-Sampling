@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore the geometry of the hyperbolic cross, Fejér peak weights, sampling and missing volumes.">
+  <title>Interactive guide · Hyperbolic cross · Jan Vorel</title>
+  <link rel="icon" type="image/svg+xml" href="guide/mark.svg">
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/math.js"></script>
+  <script defer src="guide/main.js"></script>
+</head>
+<body class="home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html"><img src="guide/mark.svg" width="38" height="38" alt="">Hyperbolic cross</a>
+    <nav aria-label="Paper guide">
+      <a href="index.html" aria-current="page">Interactive guide</a>
+      <a href="letter.html">Article</a>
+      <a href="lean.html">Lean proofs</a>
+    </nav>
+    <a class="tg-pdf" href="Hyperbolic-Cross-Sampling.pdf">Paper PDF&nbsp; <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<noscript><style>.js-only{display:none!important}</style><p class="wrap">The examples need JavaScript. The complete <a href="letter.html">article</a> and <a href="Hyperbolic-Cross-Sampling.pdf">PDF</a> are available without it.</p></noscript>
+<main id="content" class="wrap" tabindex="-1">
+  <section class="intro" id="peaks" aria-labelledby="headline">
+    <div class="lead">
+      <p class="kicker">Jan Vorel <span>31 December 2026</span></p>
+      <h1 id="headline">How many samples can see <em>a peak?</em></h1>
+      <p class="standfirst">A trigonometric polynomial can spend its frequency budget on one direction or share it between several. Peaks of very different widths can then hide at the same point.</p>
+      <p class="guide-for">A guide to <cite>Sharp sampling and Remez bounds for hyperbolic-cross polynomials</cite></p>
+      <div class="actions"><a class="primary" href="letter.html">Read the article <span aria-hidden="true">→</span></a><a href="lean.html">Explore Lean proofs <span aria-hidden="true">→</span></a></div>
+    </div>
+    <figure class="surface js-only" aria-labelledby="surfTitle">
+      <div class="stage-head">
+        <h2 id="surfTitle">One centre, five shapes</h2>
+        <div class="switch" aria-label="Surface to display" role="group">
+          <button type="button" aria-pressed="true" id="single">Single</button>
+          <button type="button" aria-pressed="false" id="together">Average</button>
+        </div>
+      </div>
+      <canvas id="surface" width="1120" height="632" role="img" aria-label="A normalized product of two Fejér peaks on the torus."></canvas>
+      <div class="shape-input">
+        <label for="shape">Fejér orders <output id="pair" for="shape">16 × 16</output></label>
+        <input type="range" min="0" max="4" step="1" value="2" id="shape">
+        <div class="ends"><span>1 × 256</span><span>256 × 1</span></div>
+      </div>
+      <figcaption id="surface-note">Change the widths with the slider. The two orders multiply to 256 and the maximum stays at one. Both axes run from −⅛ to ⅛.</figcaption>
+    </figure>
+  </section>
+  <nav class="plate-nav" aria-label="Guide sections">
+    <a href="#cross"><span>01</span> Frequencies</a><a href="#weights"><span>02</span> Peak weights</a>
+    <a href="#sampling"><span>03</span> Sampling loss</a><a href="#volume"><span>04</span> Missing volume</a>
+    <a href="#proof"><span>05</span> Proofs</a>
+  </nav>
+
+  <section class="lesson" id="cross">
+    <div class="explain">
+      <p class="kicker">01 <span>The frequency set</span></p>
+      <h2>Why a cross?</h2>
+      <p>Each dot represents a wave with integer frequencies <i>k</i>₁ and <i>k</i>₂. The wave is allowed when the product below fits the budget <i>N</i>. A zero frequency costs one.</p>
+      <div class="law" aria-label="Maximum of one and absolute k one, times maximum of one and absolute k two, is at most N">max(1, |<i>k</i>₁|) · max(1, |<i>k</i>₂|) ≤ <i>N</i></div>
+      <p>Move the marker away from an axis. A large frequency in one direction leaves little room for a large frequency in the other.</p>
+      <p>The opening surface multiplies two Fejér peaks. Each order controls the width along one axis. Their product is 256, so every shape fits the cross with <i>N</i> = 256.</p>
+      <p>The number of permitted waves is the dimension of the polynomial space. Fewer samples cannot determine an arbitrary polynomial, even with exact data.</p>
+      <div class="links"><a href="letter.html#sec-intro">Definition of the cross</a><a href="letter.html#eq-dimension">Dimension count</a><a href="lean.html#Optimal.dimension_height">Formal bounds</a></div>
+    </div>
+    <div class="lab lattice js-only">
+      <div class="topline"><label for="bandwidth">Bandwidth <i>N</i> <output id="n-value" for="bandwidth">16</output></label><button class="reset" type="button" data-reset="cross">Reset</button></div>
+      <input id="bandwidth" type="range" min="2" max="32" step="1" value="16">
+      <div class="lattice-body">
+        <svg id="lattice" class="pick" viewBox="0 0 392 392" role="group" tabindex="0" aria-label="Frequency lattice. Select a pair by tapping or with arrow keys." aria-describedby="probehelp">
+          <title>The two-dimensional frequency cross</title>
+          <g id="axes"></g><path id="dots"/><path id="probe-lines"/><g id="probe"><circle r="8"/><circle r="2.7"/></g>
+        </svg>
+        <div class="lattice-numbers">
+          <div class="stat"><span>Allowed waves</span><output id="card"></output></div>
+          <div class="stat"><span>Full square</span><output id="square"></output></div>
+          <div class="stat"><span>Selected pair</span><output id="pair-value"></output></div>
+          <div class="stat"><span>Product cost</span><output id="cost"></output></div>
+          <p id="admission" role="status"></p>
+        </div>
+      </div>
+      <p class="caption" id="probehelp">Tap a point or focus the grid and use the arrow keys. The full square allows each frequency to range independently from −<i>N</i> to <i>N</i>.</p>
+    </div>
+  </section>
+
+  <section class="lesson" id="weights">
+    <div class="explain">
+      <p class="kicker">02 <span>The lower bound</span></p>
+      <h2>What does a sample see?</h2>
+      <p>At a finer resolution we can fit 15 shapes. All 15 peaks equal one at the origin. Each has a different width in each direction. The map shows their sum <i>F</i> at the points in Figure 1. Each step right or up halves the distance to the centre along one axis.</p>
+      <p>Place a sample where several peaks overlap. Proposition 4 gives each peak a smaller weight when many others are visible there.</p>
+      <div class="law"><i>c</i><sub>i</sub> = 1 / (1 + <i>p</i><sub>i</sub> ∑<sub>j ≠ i</sub> <i>p</i><sub>j</sub>)</div>
+      <p>Compare the sums of <strong>squared</strong> peaks. The weighted value at the sample is at most one. Far from the overlap, almost the whole value at the origin is retained.</p>
+      <details class="aside"><summary>How the example uses the proof</summary>
+        <p>Here <i>x</i>ᵢ = ¾ · 2<sup>−bᵢ</sup>. Peak <i>u</i> uses Fejér orders 2<sup>2u</sup> and 2<sup>28−2u</sup>, for <i>u</i> from 0 to 14. The dashed line marks <i>b</i>₁ + <i>b</i>₂ = 28.</p>
+        <p>The unsquared layer fits bandwidth 2<sup>28</sup>. For its squares, 2<sup>30</sup> suffices. This example fixes the translation and uses one sample. The theorem chooses a translation for a whole set and adds the overlap contributions from every sample.</p>
+      </details>
+      <div class="links"><a href="letter.html#fig-peaks">Figure 1</a><a href="letter.html#prop-weight">Proposition 4</a><a href="lean.html#PeakFamily.sampling_witness">Weight construction</a></div>
+    </div>
+    <div class="lab weights-lab js-only">
+      <div class="topline"><h3>Place one sample</h3><button class="reset" type="button" data-reset="weights">Reset</button></div>
+      <div class="heat-wrap">
+        <svg id="heat" class="pick" viewBox="0 0 410 358" role="group" tabindex="0" aria-label="The sum of 15 unsquared peaks. Select a cell by tapping or using arrow keys." aria-describedby="sample-help">
+          <title>Peak sum on a dyadic grid</title><defs><linearGradient id="scale" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#f0f6f4"/><stop offset="1" stop-color="#005657"/></linearGradient></defs>
+          <g id="heat-cells" shape-rendering="crispEdges"></g><g id="heat-axes"></g>
+          <path id="diagonal" stroke="#cf5726" stroke-dasharray="4 3" fill="none" stroke-width="1.6"/>
+          <g id="sample-mark"><circle r="9" stroke="#fff" stroke-width="3" fill="none"/><circle r="6.8" stroke="#813214" stroke-width="2" fill="#ed813e"/></g>
+        </svg>
+      </div>
+      <div class="topline heat-readout"><output id="sample-pair"></output><output id="layer-value"></output></div>
+      <p class="caption" id="sample-help">Tap a cell or use the arrow keys. Try a position below.</p>
+      <div class="presets" role="group" aria-label="Example sample positions">
+        <button type="button" data-pos="8,10">Far away</button><button type="button" data-pos="14,14">On the line</button>
+        <button type="button" data-pos="22,20">Overlap</button><button type="button" data-pos="34,34">Near the centre</button>
+      </div>
+      <table class="comparison"><caption>Sum of squared peaks</caption>
+        <thead><tr><th scope="col">Weights</th><th scope="col">At sample</th><th scope="col">At centre</th></tr></thead>
+        <tbody><tr><th scope="row">All one</th><td id="raw"></td><td>15</td></tr>
+        <tr><th scope="row">By overlap</th><td id="weighted"></td><td id="centre"></td></tr></tbody>
+      </table>
+      <p class="caption" id="weight-note" role="status"></p>
+    </div>
+  </section>
+
+  <section class="lesson" id="sampling">
+    <div class="explain">
+      <p class="kicker">03 <span>Sampling loss</span></p>
+      <h2>What does extra sampling buy?</h2>
+      <p>Suppose the largest sample is one. How large could the true maximum be? The infimum of all valid bounds over all choices of sampling points is the loss <i>B</i>.</p>
+      <p>Give the sampling set a budget of ⌊<i>N</i><sup>1+η</sup>⌋ points. Fix the dimension <i>d</i> and the extra exponent η. For sufficiently large <i>N</i>, the optimal loss has order</p>
+      <div class="law large">η<sup>−(d−1)</sup>.</div>
+      <p>The same order governs the loss <i>R</i> if we can see everything except a set of volume <i>N</i><sup>−1−η</sup>. Both estimates hide dimension-dependent constants.</p>
+      <div class="links"><a href="letter.html#th-sampling">Theorem 1</a><a href="letter.html#cor-power">Corollary 2</a><a href="lean.html#Optimal.power_law">Power laws in Lean</a></div>
+    </div>
+    <div class="lab js-only">
+      <div class="topline"><label for="dimension">Dimension <i>d</i>
+        <select id="dimension"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <button class="reset" type="button" data-reset="sampling">Reset</button></div>
+      <svg id="power-plot" viewBox="0 0 472 268" class="chart pick" role="img" aria-label="Logarithmic plot of the loss scale against the extra sampling exponent."></svg>
+      <label for="eta">Extra exponent η <output id="eta-value">0.25</output></label>
+      <input id="eta" type="range" min="1" max="64" step="1" value="16">
+      <div class="ends"><span>1/64</span><span>1</span></div>
+      <div class="readings">
+        <div class="stat"><span>Sample budget</span><output id="samples"></output></div>
+        <div class="stat"><span>Missing volume</span><output id="mass"></output></div>
+        <div class="stat"><span>Loss scale</span><output id="loss"></output></div>
+      </div>
+      <p class="caption" id="power-note" role="status"></p>
+      <p class="caption">Both axes use logarithmic spacing. The pale lines show the other dimensions from 2 to 6. These are asymptotic factors. A specific finite bandwidth may still have too few samples for injectivity.</p>
+    </div>
+  </section>
+  <section class="lesson" id="volume">
+    <div class="explain">
+      <p class="kicker">04 <span>Missing volume</span></p>
+      <h2>How much can be hidden?</h2>
+      <p>A Remez bound controls the maximum from the part we can see. Let <i>b</i> be the volume we lose. How large can <i>b</i> grow while the loss stays of order at most (log <i>N</i>)<sup>d−1</sup>?</p>
+      <p>Set <i>N</i> = 2<sup>L</sup> and <i>J</i> = log(2 + <i>L</i>). The critical scale is <i>J</i>/<i>N</i>, of order (log log <i>N</i>)/<i>N</i>.</p>
+      <div class="law"><i>ρ</i> = <i>Nb</i> / <i>J</i></div>
+      <p>A sufficiently small constant value of <i>ρ</i> works. If <i>ρ</i> tends to infinity, the loss grows faster than (log <i>N</i>)<sup>d−1</sup>. The exact critical coefficient remains open.</p>
+      <div class="links"><a href="letter.html#th-volume">Theorem 3</a><a href="letter.html#sec-volume">Upper bound</a><a href="lean.html#Optimal.transition_divergence">Divergence proof</a></div>
+    </div>
+    <div class="lab js-only">
+      <div class="topline"><h3>Compare three missing volumes</h3><button class="reset" type="button" data-reset="volume">Reset</button></div>
+      <svg id="volume-plot" class="chart pick" viewBox="0 0 472 268" role="img" aria-label="Three volume ratios as the dyadic level increases."></svg>
+      <label for="level">Dyadic level <i>L</i> <output id="level-value">28</output></label>
+      <input id="level" type="range" min="4" max="256" step="1" value="28">
+      <div class="ends"><span>4</span><span>256</span></div>
+      <table class="comparison volume-table">
+        <caption>At <i>N</i> = <span id="vol-n"></span></caption>
+        <thead><tr><th scope="col">Choice of <i>b</i></th><th scope="col">Volume</th><th scope="col">Ratio <i>ρ</i></th><th scope="col">As <i>N</i> grows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i class="swatch low"></i> 1/<i>N</i></th><td id="vol-small"></td><td id="r-small"></td><td>→ 0</td></tr>
+          <tr><th scope="row"><i class="swatch mid"></i> <i>J</i>/<i>N</i></th><td id="vol-mid"></td><td>1</td><td>Constant</td></tr>
+          <tr><th scope="row"><i class="swatch high"></i> <i>L</i>/<i>N</i></th><td id="vol-high"></td><td id="r-high"></td><td>→ ∞</td></tr>
+        </tbody>
+      </table>
+      <p class="caption" id="vol-note" role="status"></p>
+      <p class="caption">The vertical axis shows the ratio on a logarithmic scale. The horizontal line marks the reference scale. Whether coefficient one works is unknown.</p>
+    </div>
+  </section>
+  <section class="lesson last" id="proof">
+    <div class="explain">
+      <p class="kicker">05 <span>Proofs</span></p>
+      <h2>Follow a result into Lean</h2>
+      <p>Every numbered result has a formal proof. Select a statement or equation in the annotated article to see its role in the argument and open the relevant Lean source.</p>
+      <p>The library includes 717 named theorems and lemmas. The <a href="lean/COVERAGE.md">coverage map</a> identifies the links to the paper. Mathematical priority and the interpretation of the text require separate review.</p>
+      <div class="links"><a href="letter.html#app-verification">Appendix B</a><a href="lean.html#replay">Run the checks</a></div>
+    </div>
+    <div class="proof-paths">
+      <h3>Choose a result</h3>
+      <div class="path"><a href="letter.html#th-sampling">Theorem 1 · Sampling loss</a><a href="lean.html#Optimal.sampling_lower" aria-label="Lean proof for Theorem 1">Lean →</a></div>
+<div class="path"><a href="letter.html#cor-power">Corollary 2 · When loss stays bounded</a><a href="lean.html#Optimal.power_law" aria-label="Lean proof for Corollary 2">Lean →</a></div>
+<div class="path"><a href="letter.html#th-volume">Theorem 3 · The volume transition</a><a href="lean.html#Optimal.volume_law" aria-label="Lean proof for Theorem 3">Lean →</a></div>
+<div class="path"><a href="letter.html#prop-weight">Proposition 4 · A finite obstruction</a><a href="lean.html#Optimal.finite_obstruction" aria-label="Lean proof for Proposition 4">Lean →</a></div>
+<div class="path"><a href="letter.html#th-energy">Theorem 10 · Mean-square propagation</a><a href="lean.html#Energy.mean_square_unconditional" aria-label="Lean proof for Theorem 10">Lean →</a></div>
+<div class="path"><a href="letter.html#th-moment">Theorem A1 · Uniform moment orders</a><a href="lean.html#Optimal.moment_law" aria-label="Lean proof for Theorem A1">Lean →</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-footer"><a href="#content">Back to the beginning ↑</a><a href="paper/article.tex">LaTeX source</a><a href="CITATION.bib">Cite the paper</a><a href="README.md">Reproduce the results</a></footer>
+</body></html>

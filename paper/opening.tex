@@ -1,0 +1,112 @@
+\begin{abstract}
+How many point values control the maximum of a trigonometric
+polynomial with spectrum in the hyperbolic cross of order $N$?
+For fixed $d\ge2$ and $0<\eta\le1$, we prove that the optimal
+loss for $\lfloor N^{1+\eta}\rfloor$ samples has order
+$\eta^{-(d-1)}$ for sufficiently large $N$. Our lower bound
+matches the construction of Dai and Prymak. The same order holds
+when all values are known outside an arbitrary set of measure
+$N^{-1-\eta}$. Both lower bounds use products of Fej\'er kernels
+with a common maximum. For sampling we weight them according to
+their overlap at the prescribed points. We also show that the
+largest order of missing volume compatible with loss
+$O_d((\log N)^{d-1})$ is $(\log\log N)/N$.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+
+\sect{How many samples can see a peak?}\label{sec:intro}
+
+A bound on the product of the frequencies allows a
+polynomial to peak sharply in one coordinate or more
+gently in several. Many such peaks can share a centre.
+
+Give $\TT^d=(\RR/\ZZ)^d$ Haar probability measure. Fix
+integers $d,N\ge2$, write $h=d-1$, and let $\cT_N$ be the
+trigonometric polynomials with spectrum in
+\[
+ \Q_N=\left\{k\in\ZZ^d:\prod_{i=1}^d\max(1,|k_i|)\le N\right\}.
+\]
+Let $B_d(N,m)$ be the infimum of constants $B$ for which
+some set $W$ of $1$ to $m$ points satisfies
+\begin{equation}\label{eq:norming}
+ \|f\|_\infty\le B\max_{w\in W}|f(w)|,\qquad f\in\cT_N .
+\end{equation}
+An empty infimum is infinite. Let $R_d(N,b)$ be the least
+$B$ when the maximum on the right is replaced by
+$\ess_{E^c}|f|$ and the inequality must hold for every
+measurable $E$ with $|E|\le b<1$. Rotating the phase at a maximum of $|f|$ and taking
+the real part gives the same constants over real and
+complex scalars. Logs are natural unless indicated.
+
+\begin{theorem}[Sampling]\label{th:sampling}
+For $m\ge N$,
+\begin{equation}\label{eq:lower}
+ B_d(N,m)\ge \frac{1}{2(43h^2)^h}
+ \left(1+\frac{\log N}{1+\log(m/N)}\right)^h .
+\end{equation}
+For each $\kappa>0$ the reverse inequality holds up to a
+factor depending only on $d,\kappa$ for all
+$m\ge N(\log N)^{h+\kappa}$ and sufficiently large $N$.
+\end{theorem}
+
+\begin{corollary}[Bounded loss]\label{cor:power}
+For fixed $0<\eta\le1$ and $N\ge N_0(d,\eta)$,
+\begin{equation}\label{eq:power}
+ \begin{aligned}
+ B_d(N,\lfloor N^{1+\eta}\rfloor)&\asymp_d\eta^{-h},\\
+ R_d(N,N^{-1-\eta})&\asymp_d\eta^{-h}.
+ \end{aligned}
+\end{equation}
+Thus $R_d(N,b_N)$ stays bounded precisely when
+$b_N\le N^{-1-\eta}$ eventually for some fixed $\eta>0$.
+Likewise $B_d(N,m_N)$ is eventually bounded precisely
+when $m_N\ge N^{1+\eta}$ eventually for some fixed $\eta>0$.
+\end{corollary}
+
+For the full range of missing volumes put
+$L=\lfloor\log_2 N\rfloor$, $H=1+L$, $J=\log(1+H)$,
+$\beta(b)=-\log(1-b)$, $\log_+ u=\max(0,\log u)$ and
+\begin{equation}\label{eq:profile}
+ \Phi=\left(1+\frac{L}{J+\log_+(1/(Nb))}\right)^h .
+\end{equation}
+
+\begin{theorem}[Missing volume]\label{th:volume}
+There are positive constants $c,C$ depending only on $d$ such that
+for $0<b<1$,
+\begin{equation}\label{eq:global}
+ c\big(\Phi+e^{cN\beta(b)}\big)
+ \le R_d(N,b)\le C\big(\Phi+e^{CN\beta(b)}\big).
+\end{equation}
+In particular $R_d(N,b)\asymp_d\Phi$ up to $b\le cJ/N$
+after decreasing $c$. If $Nb/J\to\infty$, then
+$R_d(N,b)/H^h\to\infty$.
+\end{theorem}
+
+Temlyakov and Tikhonov~\cite{TT} asked how much volume
+may be missing at bounded loss and at loss of order
+$H^h$ (arXiv version, p.~5). Corollary~\ref{cor:power}
+answers the first question. Theorem~\ref{th:volume}
+raises the previously sufficient scale $1/(NH^h)$
+to the optimal order $J/N$. The constants in the two
+exponentials can differ. The exact transition coefficient
+remains open.
+
+Two estimates explain the scale $J/N$.
+Lemma~\ref{lem:local} saves a factor $\sqrt H$ in local
+moments. For small $b$, Theorem~\ref{th:energy} bounds
+the total energy by the observed energy times
+$C_d e^{C_d Nb}$, independently of the number of frequency
+groups. If $Nb\le cJ$, then $e^{C_d Nb}\le(1+H)^{C_dc}$.
+Taking $c$ small leaves enough of the gain to control
+both the dense and the sparse parts of the missing set
+in Section~\ref{sec:volume}.
+
+In dimension two the Kashin--Temlyakov
+bound~\cite[Theorem 6.1]{KKT} requires
+$m\ge cN^{1+c'/B^2}\log N$ for loss $B$.
+Equation~\eqref{eq:lower} gives $m\ge e^{-1}N^{1+1/(86B)}$.
+For each fixed $d$ the excess exponent required at large
+$B$ has order $B^{-1/h}$, matching the construction of
+Dai and Prymak~\cite{DP}. The optimal dependence on
+$d$ remains open.
